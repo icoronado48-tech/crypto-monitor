@@ -4,6 +4,16 @@ import { CryptoAsset, CRYPTO_ASSETS_CONFIG, INITIAL_PRICES, PriceData } from '..
 import { PriceAlert, AlertConfig } from '../models/alert.model';
 import { generatePriceUpdate } from '../../shared/utils/price-generator.util';
 
+/**
+ * ============================================================================
+ * SERVICIO PRINCIPAL DE ESTADO Y NEGOCIO
+ * ----------------------------------------------------------------------------
+ * El servicio actúa como un "store" liviano: toda la data reactiva vive
+ * en Signals, y los flujos asíncronos se orquestan con Observables.
+ * Separa la fuente de datos (feed simulado) de los derivados (computed).
+ * Es el core service de la aplicación; los smart components lo inyectan.
+ *============================================================================
+ */
 @Injectable({
   providedIn: 'root'
 })
@@ -13,7 +23,7 @@ export class CryptoDataService {
   readonly alerts = signal<PriceAlert[]>([]);
   readonly priceHistory = signal<Map<string, number[]>>(new Map());
 
-  // 🧮 Computed Signals - Cálculos derivados
+  // Computed Signals - Cálculos derivados
   readonly topGainers = computed(() => 
     this.rawPrices()
       .filter(p => p.changePercent > 0)
@@ -27,10 +37,6 @@ export class CryptoDataService {
       .sort((a, b) => a.changePercent - b.changePercent)
       .slice(0, 3)
   );
-
-  // ============================================
-// AGREGAR/REEMPLAZAR ESTE COMPUTED EN crypto-data.service.ts
-// ============================================
 
 readonly averageChange = computed(() => {
   const prices = this.rawPrices();

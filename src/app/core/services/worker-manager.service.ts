@@ -2,6 +2,18 @@ import { Injectable } from '@angular/core';
 import { Observable, Subject } from 'rxjs';
 import { StatisticsData, WorkerMessage, WorkerResponse } from '../models/crypto.model';
 
+/**
+ * ============================================================================
+ * SERVICIO DE GESTIÓN DE WEB WORKER
+ * ----------------------------------------------------------------------------
+ *  Fachada (Facade) + Comunicación asíncrona basada en mensajes
+ *  Actúa como una capa de abstracción entre los componentes Angular y el
+ *  Web Worker dedicado.
+ *  Centraliza la creación, comunicación y limpieza del worker.
+ *  Expone un Observable (RxJS) para consumir los resultados del worker de
+ *  forma reactiva, sin acoplar los componentes a la API de workers.
+ * ============================================================================
+ */
 @Injectable({
   providedIn: 'root'
 })

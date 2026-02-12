@@ -1,5 +1,4 @@
 import { Directive, ElementRef, Input, OnChanges, SimpleChanges, Renderer2, OnInit } from '@angular/core';
-
 @Directive({
   selector: '[appHighlightChange]',
   standalone: true

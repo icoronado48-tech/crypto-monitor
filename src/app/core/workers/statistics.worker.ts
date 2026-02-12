@@ -75,8 +75,7 @@ function calculateVolatility(prices: number[]): number {
 
 /**
  * Calcula el RSI (Relative Strength Index)
- * Útil para futuros desarrollos
- */
+  */
 function calculateRSI(prices: number[], period: number = 14): number {
   if (prices.length < period + 1) {
     return 50; // Valor neutral
